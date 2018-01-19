@@ -28,7 +28,7 @@ The start flag is `0x7E` and the end flag is `0x81`, with `0x99` being used as a
 
 The message id is a single byte identifier that tells the receiving system what the contents of the message mean. All message ids and corresponding message formats are detailed on this wiki page. There are a total of 256 possible message ids ranging from `0x00` to `0xFF`.
 
-The message itself will vary greatly depending on the message id. The packet decoder on ether side of the line will be responsible for stripping the start flag, escape flags, and end flag from the message and presenting the complete packet to the system. The packet encoder will be responsible for doing the reverse - taking a message id and a message and adding the appropriate flags.
+The message itself will vary greatly depending on the message id. The packet decoder on either side of the line will be responsible for stripping the start flag, escape flags, and end flag from the message and presenting the complete packet to the system. The packet encoder will be responsible for doing the reverse - taking a message id and a message and adding the appropriate flags.
 
 The packet decoder must discard the current packet if a start flag is reached before the expected stop flag. While the message length can, in most cases, be determined by the message id, the packet encoder may only consider a packet complete if a stop flag is received. A packet must be discarded if the time since the last byte received exceeds 1 second.
 
