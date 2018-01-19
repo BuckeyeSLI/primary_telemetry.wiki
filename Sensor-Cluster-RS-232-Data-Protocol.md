@@ -24,10 +24,15 @@ The message itself will vary greatly depending on the message id. The packet dec
 The packet decoder must discard the current packet if a start flag is reached before the expected stop flag. While the message length will in most cases determined by the message id, the packet encoder may only consider a packet complete if a stop flag is received.
 
 # Message Formats
-The following will list all valid message ids and the corresponding message formats. The receiving system will be responsible for decoding the message into a usable format.
+This section will list all valid message ids and the corresponding message formats. The receiving system will be responsible for decoding the message into a usable format.
 
 ## Common Messages
 
 ## GW5220 Messages
 
 ## Sensor Cluster Messages
+#### 0x00 : Sensor Startup Test Results
+Length: 1 byte
+ Bit  |  7  |  6  |  5  |  4  |    3    |    2    |    1    |    0    
+ :----|-----|-----|-----|-----|  -----  |  -----  |  -----  |  -----   
+Byte 1|  -  |  -  |  -  |  -  | M_ALIVE | G_ALIVE | A_ALIVE | P_ALIVE 
