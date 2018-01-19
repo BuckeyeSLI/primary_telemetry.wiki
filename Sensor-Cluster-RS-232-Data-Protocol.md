@@ -1,3 +1,12 @@
+#### Table of Contents
+- [Data Protocol Overview](https://github.com/BuckeyeSLI/primary_telemetry/wiki/Sensor-Cluster-RS-232-Data-Protocol#data-protocol-overview)
+  - [Hardware](https://github.com/BuckeyeSLI/primary_telemetry/wiki/Sensor-Cluster-RS-232-Data-Protocol#hardware)
+  - [Packet Structure](https://github.com/BuckeyeSLI/primary_telemetry/wiki/Sensor-Cluster-RS-232-Data-Protocol#packet-structure)
+- [Message Directory](https://github.com/BuckeyeSLI/primary_telemetry/wiki/Sensor-Cluster-RS-232-Data-Protocol#message-directory)
+  - [Common Messages](https://github.com/BuckeyeSLI/primary_telemetry/wiki/Sensor-Cluster-RS-232-Data-Protocol#common-messages)
+  - [GW5220 Messages](https://github.com/BuckeyeSLI/primary_telemetry/wiki/Sensor-Cluster-RS-232-Data-Protocol#gw5220-messages)
+  - [Sensor Cluster Messages](https://github.com/BuckeyeSLI/primary_telemetry/wiki/Sensor-Cluster-RS-232-Data-Protocol#sensor-cluster-messages)
+
 # Data Protocol Overview
 Communications between the sensor cluster microcontrollers and the GW5220 takes place on a "two wire" RS-232 interface. This means the full RS-232 interface is not present and only the TxD and RxD lines are used. While sending data via human-readable ASCII would be the easiest protocol to implement, it is extremely inefficient. Because sample rate is critical, data will be encoded directly in binary to take maximum advantage of the available bandwidth. For example if the number `45323` was encoded in ASCII it would be sent as `00110100 00110101 00110011 00110010 00110011`, but if it is directly encoded in binary as `10110001 00001011` it can be sent in only two bytes!
 
@@ -23,7 +32,7 @@ The message itself will vary greatly depending on the message id. The packet dec
 
 The packet decoder must discard the current packet if a start flag is reached before the expected stop flag. While the message length can, in most cases, be determined by the message id, the packet encoder may only consider a packet complete if a stop flag is received. A packet must be discarded if the time since the last byte received exceeds 1 second.
 
-# Message Formats
+# Message Directory
 This section will list all valid message ids and the corresponding message formats. The receiving system will be responsible for decoding the message into a usable format.
 
 ## Common Messages
