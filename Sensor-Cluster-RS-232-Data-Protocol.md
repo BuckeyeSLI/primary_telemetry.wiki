@@ -33,6 +33,41 @@ This section will list all valid message ids and the corresponding message forma
 ## Sensor Cluster Messages
 #### 0x00 : Sensor Startup Test Results
 Length: 1 byte
- Bit  |  7  |  6  |  5  |  4  |    3    |    2    |    1    |    0    
- ---- |-----|-----|-----|-----|  -----  |  -----  |  -----  |  -----   
-Byte 1|  -  |  -  |  -  |  -  | M_ALIVE | G_ALIVE | A_ALIVE | P_ALIVE 
+
+<html>
+<table>
+  <tr>
+    <th style="text-align:right;">Bit</th>
+    <td>7</td>
+    <td>6</td>
+    <td>5</td>
+    <td>4</td>
+    <td>3</td>
+    <td>2</td>
+    <td>1</td>
+    <td>0</td>
+  </tr>
+  <tr>
+    <th style="text-align:right;">Byte 1</th>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+    <td>M_ALIVE</td>
+    <td>M_ALIVE</td>
+    <td>M_ALIVE</td>
+    <td>M_ALIVE</td>
+  </tr>
+</table>
+</html>
+
+Byte 1:
+* Bit 7-4 - Unused
+* Bit 3 - `M_ALIVE`
+  - If this bit is set the BMX055 magnetometer passed the initial startup test.
+* Bit 2 - `G_ALIVE`
+  - If this bit is set the BMX055 gyroscope passed the initial startup test.
+* Bit 1 - `A_ALIVE`
+  - If this bit is set the BMX055 accelerometer passed the initial startup test.
+* Bit 0 - `P_ALIVE`
+  - If this bit is set the BMP280 passed the initial startup test.
