@@ -1,0 +1,2 @@
+# Data Protocol Overview
+Communications between the sensor cluster microcontrollers and the GW5220 takes place on a two wire RS-232 interface. The full RS-232 interface is not implemented, which is to say that the system is effectively just normal TTL USART at RS-232 voltages. 
