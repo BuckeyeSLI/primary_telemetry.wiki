@@ -16,3 +16,18 @@ All packets sent by either the GW5220 or the microcontroller will consist of fou
 [start flag] [message id] [message] [end flag]
 
 The start flag is `0x7E` and the end flag is `0x81`, with `0x99` being used as an escape flag. Different start and end flags are used because this allows the system to recognize if the current packet is ending or another packet is beginning prematurely. In the latter case, the current packet will be dropped and the new packet will be parsed normally.
+
+The message id is a single byte identifier that tells the receiving system what the contents of the message mean. All message ids and corresponding message formats are detailed on this wiki page. There are a total of 256 possible message ids ranging from `0x00` to `0xFF`.
+
+The message itself will vary greatly depending on the message id. The packet decoder on ether side of the line will be responsible for stripping the start flag, escape flags, and end flag from the message and presenting the complete packet to the system. The packet encoder will be responsible for doing the reverse - taking a message id and a message and adding the appropriate flags.
+
+The packet decoder must discard the current packet if a start flag is reached before the expected stop flag. While the message length will in most cases determined by the message id, the packet encoder may only consider a packet complete if a stop flag is received.
+
+# Message Formats
+The following will list all valid message ids and the corresponding message formats. The receiving system will be responsible for decoding the message into a usable format.
+
+## Common Messages
+
+## GW5220 Messages
+
+## Sensor Cluster Messages
