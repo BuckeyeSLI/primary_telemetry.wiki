@@ -34,5 +34,5 @@ This section will list all valid message ids and the corresponding message forma
 #### 0x00 : Sensor Startup Test Results
 Length: 1 byte
  Bit  |  7  |  6  |  5  |  4  |    3    |    2    |    1    |    0    
- :----|-----|-----|-----|-----|  -----  |  -----  |  -----  |  -----   
+ ---- |-----|-----|-----|-----|  -----  |  -----  |  -----  |  -----   
 Byte 1|  -  |  -  |  -  |  -  | M_ALIVE | G_ALIVE | A_ALIVE | P_ALIVE 
