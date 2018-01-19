@@ -34,10 +34,9 @@ This section will list all valid message ids and the corresponding message forma
 #### 0x00 : Sensor Startup Test Results
 Length: 1 byte
 
-<html>
 <table>
-  <tr>
-    <th style="text-align:right;">Bit</th>
+  <tr align=Center>
+    <th align=Right>Bit</th>
     <td>7</td>
     <td>6</td>
     <td>5</td>
@@ -47,19 +46,15 @@ Length: 1 byte
     <td>1</td>
     <td>0</td>
   </tr>
-  <tr>
-    <th style="text-align:right;">Byte 1</th>
-    <td>-</td>
-    <td>-</td>
-    <td>-</td>
-    <td>-</td>
+  <tr align=Center>
+    <th align=Right>Byte 1</th>
+    <td colspan="4">-</td>
     <td>M_ALIVE</td>
-    <td>M_ALIVE</td>
-    <td>M_ALIVE</td>
-    <td>M_ALIVE</td>
+    <td>G_ALIVE</td>
+    <td>A_ALIVE</td>
+    <td>P_ALIVE</td>
   </tr>
 </table>
-</html>
 
 Byte 1:
 * Bit 7-4 - Unused
@@ -71,3 +66,71 @@ Byte 1:
   - If this bit is set the BMX055 accelerometer passed the initial startup test.
 * Bit 0 - `P_ALIVE`
   - If this bit is set the BMP280 passed the initial startup test.
+
+#### 0x01 : BMP280 Pressure Data
+Length: 1 byte
+
+<table>
+  <tr align=Center>
+    <th align=Right>Bit</th>
+    <td>7</td>
+    <td>6</td>
+    <td>5</td>
+    <td>4</td>
+    <td>3</td>
+    <td>2</td>
+    <td>1</td>
+    <td>0</td>
+  </tr>
+  <tr align=Center>
+    <th align=Right>Byte 1</th>
+    <td colspan="8">PRESS_MSB</td>
+  </tr>
+  <tr align=Center>
+    <th align=Right>Byte 1</th>
+    <td colspan="8">PRESS_MSB</td>
+  </tr>
+  <tr align=Center>
+    <th align=Right>Byte 2</th>
+    <td colspan="8">PRESS_LSB</td>
+  </tr>
+  <tr align=Center>
+    <th align=Right>Byte 3</th>
+    <td colspan="4">PRESS_XLSB</td>
+    <td colspan="4">-</td>
+  </tr>
+  <tr align=Center>
+    <th align=Right>Byte 4</th>
+    <td colspan="8">TEMP_MSB</td>
+  </tr>
+  <tr align=Center>
+    <th align=Right>Byte 5</th>
+    <td colspan="8">TEMP_LSB</td>
+  </tr>
+  <tr align=Center>
+    <th align=Right>Byte 6</th>
+    <td colspan="4">TEMP_XLSB</td>
+    <td colspan="4">-</td>
+  </tr>
+</table>
+
+Byte 1:
+* Bit 7-0 - `PRESS_MSB`
+  - Contains the most significant part (bits 19-12) of the raw pressure data.
+Byte 2:
+* Bit 7-0 - `PRESS_LSB`
+  - Contains the first half of the least significant part (bits 11-4) of the raw pressure data.
+Byte 3:
+* Bit 7-4 - `PRESS_XLSB`
+  - Contains the second half of the least significant part (bits 3-0) of the raw pressure data.
+* Bit 3-0 - Unused
+Byte 4:
+* Bit 7-0 - `TEMP_MSB`
+  - Contains the most significant part (bits 19-12) of the raw temperature data.
+Byte 5:
+* Bit 7-0 - `TEMP_LSB`
+  - Contains the first half of the least significant part (bits 11-4) of the raw temperature data.
+Byte 6:
+* Bit 7-4 - `TEMP_XLSB`
+  - Contains the second half of the least significant part (bits 3-0) of the raw temperature data.
+* Bit 3-0 - Unused
